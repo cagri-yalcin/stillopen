@@ -331,7 +331,7 @@ function pass(all, main, who, see, old = false) {
       if (OTHER.has(key)) { see?.({ at, key, text, active: state.active, other: true, block: state.block }); return; }
       const v = value(key, args, at);
       const s = SETTINGS[key], had = set[key];
-      if (s.methods && had && v.includes("any") && state.active && old) throw new Stop("“any” cannot follow another AuthenticationMethods line", at);
+      if (s.methods && had && v.includes("any") && old) throw new Stop("“any” cannot follow another AuthenticationMethods line", at);
       let took = false;
       if (state.active) {
         if (s.list) {

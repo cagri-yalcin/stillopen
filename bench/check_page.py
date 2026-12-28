@@ -22,6 +22,10 @@ CARD = """
 """
 
 
+WIDE = """w => [...document.querySelectorAll("body *")].filter(e => e.getBoundingClientRect().right > w)
+  .map(e => e.outerHTML.slice(0, 120)).slice(-3)"""
+
+
 class Quiet(SimpleHTTPRequestHandler):
     def log_message(self, *_: object) -> None:
         pass
@@ -69,7 +73,8 @@ def main() -> None:
             for text in (None, "Match User " + "W" * 90 + "\nPasswordAuthentication yes", "UsePAM maybe"):
                 if text:
                     page.fill("#files", text)
-                assert page.evaluate("document.documentElement.scrollWidth") <= width, f"wider than {width}"
+                wide = page.evaluate(WIDE, width)
+                assert page.evaluate("document.documentElement.scrollWidth") <= width, f"wider than {width}: {wide}"
                 if axe:
                     page.evaluate(pathlib.Path(axe[0]).read_text("utf-8"))
                     found = page.evaluate("axe.run().then(r => r.violations.map(v => [v.id, v.nodes[0].html]))")

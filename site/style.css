@@ -6,12 +6,13 @@
 [hidden] { display: none !important }
 body { margin: 0; background: var(--wall); color: var(--ink); font: 400 1.125rem/1.5 "Gabarito", system-ui, sans-serif }
 main, footer { max-width: 70rem; margin: 0 auto; padding: 0 1.5rem }
+main { overflow-wrap: anywhere }
 h1 { font-size: clamp(2.3rem, 6.4vw, 5rem); font-weight: 800; line-height: .98; letter-spacing: -.025em; margin: 2.6rem 0 1.1rem; max-width: 14ch; text-wrap: balance }
 h2 { font-size: 2rem; font-weight: 750; line-height: 1.15; letter-spacing: -.01em; margin: 0 0 .8rem }
 h3 { font-size: 1.15rem; font-weight: 700; line-height: 1.25; margin: 0 }
 p { max-width: 64ch; margin: 0 0 1rem }
 .lead { font-size: 1.3rem; max-width: 52ch }
-code, pre, textarea { font-family: var(--mono) } code { font-size: .8em }
+code, pre, textarea { font-family: var(--mono) } code { font-size: .8em; overflow-wrap: anywhere }
 a { color: inherit; text-underline-offset: .2em }
 label, legend { font-weight: 700; padding: 0 }
 section { margin-top: 3.6rem }
@@ -21,7 +22,7 @@ button { font: inherit; font-weight: 650; color: #fff; background: var(--ink); b
 .ask { margin: 2.2rem 0 0 } .ask label { font-size: 1.3rem } .ask > p { margin: .2rem 0 .5rem }
 .line { display: flex; gap: .8rem; align-items: center; background: var(--soft); padding: .5rem .5rem .5rem .8rem; margin-bottom: .7rem } .line code { flex: 1; overflow-wrap: anywhere } .line button { flex: none }
 textarea { display: block; width: 100%; padding: .8rem .95rem; font-size: .84rem; line-height: 1.6; border: 2px solid var(--ink); border-radius: 0; background: var(--card); color: var(--ink); resize: vertical }
-fieldset { border: 0; padding: 0; margin: .4rem 0 0; display: flex; flex-wrap: wrap; gap: .5rem .6rem; align-items: center } legend { float: left; margin-right: .4rem }
+fieldset { min-width: 0; border: 0; padding: 0; margin: .4rem 0 0; display: flex; flex-wrap: wrap; gap: .5rem .6rem; align-items: center } legend { float: left; margin-right: .4rem }
 
 #answer { font-size: clamp(2rem, 4.6vw, 3.3rem); font-weight: 800; letter-spacing: -.02em; margin-bottom: .5rem } #more:empty { display: none }
 #signs { list-style: none; margin: 0 0 1rem; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(18.5rem, 100%), 1fr)); gap: 1rem 1.8rem; align-items: start }
