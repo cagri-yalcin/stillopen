@@ -39,3 +39,5 @@ export const LAST = [
   { say: "Let sshd look the files over. It prints nothing if they are fine. Then load them. On Red Hat and Fedora the service is called sshd.", text: "sudo sshd -t && sudo systemctl reload ssh" },
   { say: "Try it from another window. This has to end with “Permission denied”:", text: "ssh -o PubkeyAuthentication=no you@server" },
 ];
+
+export const older = (o) => `OpenSSH 9.6 does not start with this, 10.2 does. ${place(o.at)}: ${o.why}.`;

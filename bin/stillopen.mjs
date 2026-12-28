@@ -4,7 +4,7 @@ import { dirname } from "node:path";
 import { parseArgs } from "node:util";
 import { close, every, look, split } from "../site/doors.js";
 import { files as globbed, MAIN } from "../site/sshd.js";
-import { headline, place, reasons, STATE, steps } from "../site/words.js";
+import { headline, older, place, reasons, STATE, steps } from "../site/words.js";
 
 const HELP = `stillopen [file]      who still gets in with a password, by the settings of sshd?
 
@@ -60,7 +60,7 @@ try {
     const l = look(all), e = every(all);
     if (l.stop) throw new Stop(`sshd would not start with this. ${place(l.at)}: ${l.stop}`);
     const c = close(all), people = o.all ? [...l.open, ...l.people.filter((p) => p.state !== "password")] : l.open;
-    const not = [...(positionals.length ? e.missing : []).map((m) => `An Include line asks for ${m}. No such file was given.`),
+    const not = [...(e.older ? [older(e.older)] : []), ...(positionals.length ? e.missing : []).map((m) => `An Include line asks for ${m}. No such file was given.`),
       ...l.unsure.map((u) => `Not worked out: who fits “${u.text}” (${place(u)}).`),
       ...(l.every ? [] : ["The files name so many people and places that not every mix was tried."])];
     if (o.json) {

@@ -43,7 +43,7 @@ Without a file name it reads the settings of the computer it runs on. `--all` al
 - **Your line fell into a `Match` block.** A block goes on to the end of the file. A line added at the bottom counts only for the people in the last block.
 - **A `Match` block opens it again.** What stands in a fitting block beats the general setting. A list such as `AllowUsers` is replaced there, not added to.
 
-One more that surprised me: a second `AuthenticationMethods` line is ignored, but if it says `any`, sshd does not start.
+One more that surprised me: a second `AuthenticationMethods` line is ignored, but if it says `any`, OpenSSH 9.6 does not start at all. 10.2 does.
 
 ## How it is checked
 
@@ -60,7 +60,7 @@ Every push does all three again with new files.
 - It reads files. It does not know if an account has a password, what PAM asks for, or if sshd was started again after the last change. `sudo sshd -T` on the server shows the values it would use.
 - Only the settings about logging in and forwarding are followed, 21 of them. The values of others, such as `Ciphers`, are not looked at.
 - Command line options of sshd (`-o`) are not in the files, so they are not seen.
-- Written after OpenSSH 9.6 on Ubuntu 24.04. The automatic checks use the sshd of GitHub's Ubuntu.
+- Written after OpenSSH 9.6 (Ubuntu 24.04) and checked with 9.6 and 10.2. Other versions can differ.
 
 ## Before this
 

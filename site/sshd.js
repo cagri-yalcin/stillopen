@@ -281,8 +281,8 @@ function value(key, args, at) {
 
 const MAX_DEPTH = 16;
 
-/** One pass over the files. who is null in the first one. Returns what was set, and calls see() for each line. */
-function pass(all, main, who, see) {
+/** One pass over the files. who is null in the first one. old: as OpenSSH 9.6 does it, where that differs from 10.2. Returns what was set, and calls see() for each line. */
+function pass(all, main, who, see, old = false) {
   const set = {};
   const state = { active: who === null, block: null };
   const read = (file, flags, depth) => {
@@ -331,7 +331,7 @@ function pass(all, main, who, see) {
       if (OTHER.has(key)) { see?.({ at, key, text, active: state.active, other: true, block: state.block }); return; }
       const v = value(key, args, at);
       const s = SETTINGS[key], had = set[key];
-      if (s.methods && had && v.includes("any")) throw new Stop("“any” cannot follow another AuthenticationMethods line", at);
+      if (s.methods && had && v.includes("any") && state.active && old) throw new Stop("“any” cannot follow another AuthenticationMethods line", at);
       let took = false;
       if (state.active) {
         if (s.list) {
@@ -353,12 +353,12 @@ export const MAIN = "/etc/ssh/sshd_config";
  * who: { user, groups, host, addr, laddr, lport }; what is missing fits no Match line.
  * Returns { set: { name: { value, at, start } }, lines } or { stop, at } if sshd refuses the files.
  */
-export function settings(all, who = {}, main = MAIN) {
-  return reader(all, main)(who);
+export function settings(all, who = {}, main = MAIN, old = false) {
+  return reader(all, main, old)(who);
 }
 
 /** settings() for many people: what does not depend on the person is read once. */
-export function reader(all, main = MAIN) {
+export function reader(all, main = MAIN, old = false) {
   const start = [];
   let first, stopped = null;
   const caught = (e, lines) => {
@@ -366,7 +366,7 @@ export function reader(all, main = MAIN) {
     return { stop: e.message, at: e.at, lines };
   };
   try {
-    first = pass(all, main, null, (l) => start.push({ ...l, pass: 1 }));
+    first = pass(all, main, null, (l) => start.push({ ...l, pass: 1 }), old);
     const lists = first.authenticationmethods;
     const on = (m) => (first[SWITCH[m]] ?? { value: SETTINGS[SWITCH[m]]?.start }).value === "yes";
     if (lists && lists.value[0] !== "any" && !lists.value.some((l) => l.split(",").every((s) => on(s.split(":")[0])))) {
@@ -378,7 +378,7 @@ export function reader(all, main = MAIN) {
     const person = { user: null, groups: [], host: null, addr: null, laddr: null, lport: null, rdomain: null, ...who };
     const lines = quiet ? [] : [...start];
     try {
-      const second = pass(all, main, person, quiet ? null : (l) => lines.push({ ...l, pass: 2 }));
+      const second = pass(all, main, person, quiet ? null : (l) => lines.push({ ...l, pass: 2 }), old);
       const set = {};
       for (const [key, s] of Object.entries(SETTINGS)) {
         const from = (s.match && second[key]) || first[key];

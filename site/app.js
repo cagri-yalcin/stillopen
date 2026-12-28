@@ -1,5 +1,5 @@
 import { close, every, look, mainOf, myself, split, verdict } from "./doors.js";
-import { headline, LAST, place, reasons, STATE, steps } from "./words.js";
+import { headline, LAST, older, place, reasons, STATE, steps } from "./words.js";
 
 const $ = (id) => document.getElementById(id);
 const make = (tag, text = "", kind = "") => {
@@ -112,6 +112,7 @@ function show() {
   $("ask").hidden = !!l.stop;
   const more = [];
   if (l.stop) more.push(`${place(l.at)}: ${l.stop}.`);
+  if (e.older) more.push(older(e.older));
   if (e.missing.length && !l.stop) more.push(`An Include line asks for ${e.missing.join(" and ")}. Nothing like it was pasted. If there are such files, they can change the answer.`);
   if (/Permission denied/.test($("files").value)) more.push("Some files could not be opened. Run the command with sudo.");
   if (l.unsure.length) more.push(`Not worked out: who fits “${l.unsure[0].text}” (${place(l.unsure[0])}). Ask about them below.`);

@@ -46,6 +46,13 @@ test("files that sshd refuses", () => {
     ["Match Address 10.0.0.5/8", /bits/], ["PermitTTY yes no", /more than one/], ["AuthenticationMethods password\nPasswordAuthentication no", /switched off/]]) assert.match(settings(one(t)).stop ?? "", why, t);
 });
 
+test("a second AuthenticationMethods with any: 9.6 refuses it, 10.2 does not", () => {
+  const all = one("AuthenticationMethods publickey\nAuthenticationMethods any");
+  assert.match(settings(all, {}, MAIN, true).stop, /cannot follow/);
+  assert.equal(get(all, "authenticationmethods"), "publickey");
+  assert.equal(every(all).older.at.line, 2);
+});
+
 test("patterns, addresses and files", () => {
   assert.ok(like("backup", "b*p") && !like("backup", "b?p") && like("", "*"));
   assert.deepEqual(address("2001:db8::1"), address("2001:0DB8:0:0:0:0:0:1"));

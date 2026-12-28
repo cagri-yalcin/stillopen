@@ -246,9 +246,10 @@ export function every(all, main = mainOf(all)) {
     else out[id] = { kind: "late", by: l.by };
   }
   if (r.stop) out[`${r.at.file}:${r.at.line}`] = { kind: "stop", why: r.stop };
+  const older = r.stop ? null : settings(all, person({}), main, true);
   const read = new Set([main, ...r.lines.filter((l) => l.key === "include").flatMap((l) => l.found)]);
   const missing = r.lines.filter((l) => l.pass === 1 && l.key === "include" && !l.found.length).map((l) => l.selector);
-  return { lines: out, unread: r.stop ? [] : Object.keys(all).filter((f) => !read.has(f)), missing: [...new Set(missing)], stop: r.stop ? { why: r.stop, at: r.at } : null };
+  return { lines: out, unread: r.stop ? [] : Object.keys(all).filter((f) => !read.has(f)), missing: [...new Set(missing)], stop: r.stop ? { why: r.stop, at: r.at } : null, older: older?.stop ? { why: older.stop, at: older.at } : null };
 }
 
 const OFF = "PasswordAuthentication no\nKbdInteractiveAuthentication no\n";

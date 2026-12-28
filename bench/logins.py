@@ -174,7 +174,11 @@ def main() -> None:
             who = {"user": u, "groups": s.GROUPS[u], "root": u == "so_root", "host": "127.0.0.1", "addr": "127.0.0.1"}
             ask.append({"all": {"/c": text}, "main": "/c", "who": who | {"laddr": "127.0.0.1", "lport": 23000 + i}})
     done = subprocess.run(
-        ["node", HERE / "settings.mjs"], input=json.dumps(ask), capture_output=True, text=True, check=True
+        ["node", HERE / "settings.mjs"],
+        input=json.dumps({"cases": ask, "old": s.old()}),
+        capture_output=True,
+        text=True,
+        check=True,
     )
     have = iter(json.loads(done.stdout))
     same = wrong = got_in = refused = 0

@@ -200,6 +200,12 @@ def differ(have: dict, want: dict) -> list:
     return bad
 
 
+def old() -> bool:
+    """Is this an sshd before version 10? It refuses a second AuthenticationMethods line that says "any"."""
+    said = subprocess.run([SSHD, "-V"], capture_output=True, text=True).stderr
+    return int(said.split("OpenSSH_")[1].split(".")[0]) < 10
+
+
 def main() -> None:
     p = argparse.ArgumentParser()
     p.add_argument("--cases", type=int, default=500)
@@ -217,7 +223,11 @@ def main() -> None:
         with concurrent.futures.ThreadPoolExecutor(os.cpu_count()) as pool:
             want = list(pool.map(real, cases))
     done = subprocess.run(
-        ["node", HERE / "settings.mjs"], input=json.dumps(cases), capture_output=True, text=True, check=True
+        ["node", HERE / "settings.mjs"],
+        input=json.dumps({"cases": cases, "old": old()}),
+        capture_output=True,
+        text=True,
+        check=True,
     )
     have = json.loads(done.stdout)
     wrong = 0
