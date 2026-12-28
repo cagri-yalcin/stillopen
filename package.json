@@ -1,0 +1,14 @@
+{
+  "name": "stillopen",
+  "version": "0.1.0",
+  "description": "Does your SSH server still take passwords? From whom, and which line lets them?",
+  "type": "module",
+  "bin": { "stillopen": "bin/stillopen.mjs" },
+  "files": ["bin", "site/sshd.js", "site/doors.js", "site/words.js"],
+  "scripts": { "test": "node --test" },
+  "engines": { "node": ">=20" },
+  "repository": "github:cagri-yalcin/stillopen",
+  "author": "İbrahim Çağrı Yalçın",
+  "license": "MIT",
+  "private": true
+}

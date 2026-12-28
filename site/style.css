@@ -1,0 +1,52 @@
+@font-face { font-family: "Gabarito"; src: url(fonts/gabarito.woff2) format("woff2"); font-weight: 400 900; font-display: swap }
+@font-face { font-family: "Martian Mono"; src: url(fonts/martian-mono.woff2) format("woff2"); font-weight: 100 800; font-display: swap }
+
+:root { --wall: #cdbdf5; --ink: #1f1547; --card: #fff; --open: #c4122f; --soft: #e6ddfb; --mono: "Martian Mono", Consolas, monospace }
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body { margin: 0; background: var(--wall); color: var(--ink); font: 400 1.125rem/1.5 "Gabarito", system-ui, sans-serif }
+main, footer { max-width: 70rem; margin: 0 auto; padding: 0 1.5rem }
+h1 { font-size: clamp(2.3rem, 6.4vw, 5rem); font-weight: 800; line-height: .98; letter-spacing: -.025em; margin: 2.6rem 0 1.1rem; max-width: 14ch; text-wrap: balance }
+h2 { font-size: 2rem; font-weight: 750; line-height: 1.15; letter-spacing: -.01em; margin: 0 0 .8rem }
+h3 { font-size: 1.15rem; font-weight: 700; line-height: 1.25; margin: 0 }
+p { max-width: 64ch; margin: 0 0 1rem }
+.lead { font-size: 1.3rem; max-width: 52ch }
+code, pre, textarea { font-family: var(--mono) } code { font-size: .8em }
+a { color: inherit; text-underline-offset: .2em }
+label, legend { font-weight: 700; padding: 0 }
+section { margin-top: 3.6rem }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px }
+button { font: inherit; font-weight: 650; color: #fff; background: var(--ink); border: 0; border-radius: .3rem; padding: .3rem .9rem; cursor: pointer } button:hover { background: #3b2a80 }
+
+.ask { margin: 2.2rem 0 0 } .ask label { font-size: 1.3rem } .ask > p { margin: .2rem 0 .5rem }
+.line { display: flex; gap: .8rem; align-items: center; background: var(--soft); padding: .5rem .5rem .5rem .8rem; margin-bottom: .7rem } .line code { flex: 1; overflow-wrap: anywhere } .line button { flex: none }
+textarea { display: block; width: 100%; padding: .8rem .95rem; font-size: .84rem; line-height: 1.6; border: 2px solid var(--ink); border-radius: 0; background: var(--card); color: var(--ink); resize: vertical }
+fieldset { border: 0; padding: 0; margin: .4rem 0 0; display: flex; flex-wrap: wrap; gap: .5rem .6rem; align-items: center } legend { float: left; margin-right: .4rem }
+
+#answer { font-size: clamp(2rem, 4.6vw, 3.3rem); font-weight: 800; letter-spacing: -.02em; margin-bottom: .5rem } #more:empty { display: none }
+#signs { list-style: none; margin: 0 0 1rem; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(18.5rem, 1fr)); gap: 1rem 1.8rem; align-items: start }
+/* a door sign on its string */
+.board { position: relative; margin-top: 4.2rem; border-radius: .7rem; padding: .9rem 1.1rem 1rem; text-align: center; background: var(--card); border: 3px solid var(--ink) }
+.board::before { content: ""; position: absolute; left: 50%; top: -2.3rem; width: 4.5rem; height: 4.5rem; border: solid var(--ink); border-width: 3px 0 0 3px; transform: translate(-50%, 0) rotate(45deg); clip-path: polygon(0 0, 100% 0, 0 100%) }
+.board::after { content: ""; position: absolute; left: 50%; top: -3.55rem; width: .8rem; height: .8rem; border-radius: 50%; background: var(--ink); transform: translateX(-50%) }
+#signs > li, #more, #answer { min-width: 0; overflow-wrap: anywhere } .file span { overflow-wrap: anywhere }
+.board p { margin: 0 } .board .word { font-size: 3.6rem; font-weight: 850; line-height: 1.05; letter-spacing: .01em }
+.open .board { background: var(--open); color: #fff }
+.why { list-style: none; margin: .7rem 0 0; padding: 0 } .why li { margin-bottom: .5rem } .why code { display: block; font-weight: 600; overflow-wrap: anywhere } .why span { font-size: 1rem }
+
+#ask { margin-top: 1.4rem; background: var(--soft); padding: 1.1rem 1.3rem 1.2rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem 1.2rem } #ask h3, #them { grid-column: 1 / -1 }
+#ask input { display: block; width: 100%; font: 400 .9rem/1.5 var(--mono); padding: .45rem .6rem; margin-top: .15rem; border: 2px solid var(--ink); border-radius: 0; background: var(--card); color: var(--ink) } ::placeholder { color: #6a6288; opacity: 1 }
+#them { margin: .4rem 0 0 } #them:empty { display: none } #them span { display: block; overflow-wrap: anywhere } #them .open { color: #a30d26 }
+
+#steps { padding-left: 1.5rem; margin: 0 } #steps li { margin-bottom: 1rem; padding-left: .3rem } #steps li::marker { font-weight: 750 } #steps p { margin: 0 0 .4rem; overflow-wrap: anywhere }
+pre { margin: 0; background: var(--ink); color: #fff; padding: .7rem .9rem; font-size: .85rem; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere }
+
+.file { background: var(--card); padding: 1rem 1.2rem .8rem; margin-bottom: 1rem } .file h3 { overflow-wrap: anywhere; margin-bottom: .5rem } .file p { margin-bottom: .5rem }
+.file ol { margin: 0; padding: 0 0 0 2.4rem } .file li { padding: .12rem 0 .12rem .3rem } .file li::marker { font: 400 .8rem var(--mono); color: #6a6288 }
+.file code { white-space: pre-wrap; overflow-wrap: anywhere; margin-right: 1rem } .file span { font-size: 1rem }
+.file .counts code { font-weight: 700 } .file .late code { text-decoration: line-through; text-decoration-color: var(--open); text-decoration-thickness: 2px } .file .late span, .file .stop span { color: #a30d26; font-weight: 650 }
+.file .other code, .file li[class=""] code, .file li:not([class]) code { color: #5d5580 }
+
+.facts dl { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 3rem; margin: 0 } dt { font-weight: 750; font-size: 1.25rem } dd { margin: .15rem 0 0 }
+footer { margin-top: 3rem; padding-bottom: 2.5rem }
+@media (max-width: 44rem) { main, footer { padding: 0 1rem } h1 { margin-top: 1.7rem } .facts dl, #ask { grid-template-columns: 1fr } .line { flex-direction: column; align-items: stretch; padding: .7rem } legend { float: none; margin-bottom: .4rem } }

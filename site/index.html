@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StillOpen: does your SSH server still take passwords?</title>
+<meta name="description" content="Paste your sshd settings and see who still gets in with a password, which line lets them, and how to close it. Checked against the real sshd.">
+<meta property="og:title" content="You turned SSH passwords off. Are they?">
+<meta property="og:description" content="Paste your sshd settings and see who still gets in with a password, and which line lets them.">
+<meta property="og:image" content="https://cagri-yalcin.github.io/stillopen/card.png">
+<meta property="og:url" content="https://cagri-yalcin.github.io/stillopen/">
+<meta name="twitter:card" content="summary_large_image">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 7 8 1l5 6' fill='none' stroke='%231f1547' stroke-width='1.4'/%3E%3Crect x='1' y='7' width='14' height='8' rx='1.5' fill='%23c4122f'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/gabarito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>You turned SSH passwords off. Are they?</h1>
+  <p class="lead">An SSH server reads several files and keeps the first value it finds. A line that your hosting company put there can beat yours, and nothing tells you.</p>
+
+  <div class="ask">
+    <label for="files">Your settings</label>
+    <p id="get">Run this on your own computer, with your server's name in it, and paste what it prints:</p>
+    <div class="line"><code id="command">ssh -t you@server sudo grep -rn . /etc/ssh/sshd_config /etc/ssh/sshd_config.d</code><button type="button" id="copy">Copy</button></div>
+    <textarea id="files" rows="14" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="get stay"></textarea>
+    <p id="stay">The text stays in this page and is sent nowhere. These files hold no passwords and no keys.</p>
+    <fieldset id="examples"><legend>Or look at an example</legend></fieldset>
+  </div>
+  <noscript><p>This page works the answer out in your browser and needs JavaScript for it.</p></noscript>
+
+  <section aria-labelledby="answer">
+    <div aria-live="polite"><h2 id="answer"></h2><p id="more"></p></div>
+    <ul id="signs"></ul>
+    <form id="ask">
+      <h3>Somebody else</h3>
+      <div><label for="user">User name</label><input id="user" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="deploy"></div>
+      <div><label for="groups">In the groups</label><input id="groups" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="sudo, staff"></div>
+      <div><label for="from">From the address</label><input id="from" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="10.0.0.5"></div>
+      <p id="them" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <section id="closing" aria-labelledby="close">
+    <h2 id="close">How to close it</h2>
+    <ol id="steps"></ol>
+  </section>
+
+  <section aria-labelledby="which">
+    <h2 id="which">What becomes of each line</h2>
+    <div id="lines"></div>
+  </section>
+
+  <section class="facts" aria-labelledby="know">
+    <h2 id="know">Four ways to be wrong about it</h2>
+    <dl>
+      <div><dt>Your line came second</dt><dd>sshd keeps the first value. On Ubuntu and Debian the files in <code>sshd_config.d</code> are read before the rest of <code>sshd_config</code>. A file such as <code>50-cloud-init.conf</code> wins over what you write below.</dd></div>
+      <div><dt>There are two password settings</dt><dd>With <code>UsePAM yes</code>, <code>KbdInteractiveAuthentication</code> asks for the password too. With only <code>PasswordAuthentication no</code>, people may still log in with one.</dd></div>
+      <div><dt>Your line fell into a Match block</dt><dd>A <code>Match</code> block goes on to the end of the file. A line that you add at the bottom counts only for the people in the last block.</dd></div>
+      <div><dt>A Match block opens it again</dt><dd>What stands in a fitting <code>Match</code> block beats the general setting. A list such as <code>AllowUsers</code> is not added to but replaced.</dd></div>
+    </dl>
+  </section>
+
+  <section aria-labelledby="how">
+    <h2 id="how">How it knows</h2>
+    <p id="proof">The rules come from OpenSSH's own source. The real sshd then read 20,000 random settings files, and this page had to give the same values for each. For 500 more, a real server ran, and test users tried to log in with their password and with their key.</p>
+    <p>It cannot see your server. It does not know if an account has a password, what PAM asks for, or if sshd was started again after the last change. The <a href="https://github.com/cagri-yalcin/stillopen">command line version</a> reads the same files.</p>
+  </section>
+</main>
+<footer><p>By <a href="https://github.com/cagri-yalcin">İbrahim Çağrı Yalçın</a>, developed with Claude (AI). MIT licence.</p></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
